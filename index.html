@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excreta — Energia Limpa do Futuro</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --verde:#00E676;--verde-dark:#00C853;--verde-dim:rgba(0,230,118,0.08);
+  --preto:#050A05;--preto-mid:#0A120A;--preto-soft:#0F1A0F;
+  --branco:#F0FFF0;--cinza:#8A9E8A;--cinza-mid:#3A4A3A;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--preto);color:var(--branco);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--preto);}::-webkit-scrollbar-thumb{background:var(--verde-dark);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,10,5,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,230,118,0.1);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.15em;color:var(--verde);}
+.nav-logo span{color:var(--branco);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:0.85rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--cinza);text-decoration:none;transition:color 0.3s;}
+.nav-links a:hover{color:var(--verde);}
+.nav-cta{font-size:0.85rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--preto);background:var(--verde);padding:10px 24px;border-radius:2px;text-decoration:none;transition:background 0.3s;}
+.nav-cta:hover{background:var(--verde-dark);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,230,118,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.04) 1px,transparent 1px);background-size:60px 60px;}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,230,118,0.12) 0%,transparent 70%);pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--verde);margin-bottom:24px;opacity:0;animation:up 0.8s ease 0.2s forwards;}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--verde);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,8vw,7rem);line-height:0.95;letter-spacing:0.02em;color:var(--branco);margin-bottom:8px;opacity:0;animation:up 0.8s ease 0.4s forwards;}
+.hero-title span{color:var(--verde);display:block;}
+.hero-sub{font-size:1.1rem;font-weight:300;color:var(--cinza);line-height:1.8;margin-bottom:40px;max-width:480px;opacity:0;animation:up 0.8s ease 0.6s forwards;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:up 0.8s ease 0.8s forwards;}
+.btn-green{font-size:0.85rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--preto);background:var(--verde);padding:16px 36px;border:none;border-radius:2px;text-decoration:none;transition:all 0.3s;cursor:pointer;}
+.btn-green:hover{background:var(--verde-dark);transform:translateY(-2px);}
+.btn-ghost{font-size:0.85rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--verde);background:transparent;padding:16px 36px;border:1px solid rgba(0,230,118,0.3);border-radius:2px;text-decoration:none;transition:all 0.3s;}
+.btn-ghost:hover{border-color:var(--verde);transform:translateY(-2px);}
+
+/* STATS HERO */
+.hero-stats{display:flex;flex-direction:column;gap:24px;opacity:0;animation:up 0.8s ease 1s forwards;}
+.stat-item{padding:28px;border:1px solid rgba(0,230,118,0.12);border-radius:4px;background:var(--verde-dim);position:relative;overflow:hidden;transition:border-color 0.3s;}
+.stat-item:hover{border-color:rgba(0,230,118,0.35);}
+.stat-item::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--verde);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:0.05em;color:var(--verde);line-height:1;}
+.stat-label{font-size:0.85rem;color:var(--cinza);font-weight:300;margin-top:4px;}
+
+/* SEÇÕES */
+section{padding:100px 60px;}
+.s-tag{font-size:0.75rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--verde);display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.s-tag::before{content:'';width:24px;height:1px;background:var(--verde);}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:0.95;letter-spacing:0.02em;color:var(--branco);margin-bottom:20px;}
+.s-title span{color:var(--verde);}
+.s-desc{font-size:1rem;font-weight:300;color:var(--cinza);line-height:1.9;max-width:600px;margin-bottom:60px;}
+.container{max-width:1200px;margin:0 auto;}
+
+/* COMO FUNCIONA */
+.section-como{background:var(--preto-mid);border-top:1px solid rgba(0,230,118,0.08);border-bottom:1px solid rgba(0,230,118,0.08);}
+.como-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;}
+.como-card{background:var(--preto);padding:40px 32px;border:1px solid rgba(0,230,118,0.08);position:relative;overflow:hidden;transition:border-color 0.4s,background 0.4s;}
+.como-card:hover{border-color:rgba(0,230,118,0.25);background:var(--verde-dim);}
+.como-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--verde),transparent);opacity:0;transition:opacity 0.4s;}
+.como-card:hover::after{opacity:1;}
+.como-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(0,230,118,0.1);line-height:1;margin-bottom:20px;}
+.como-icon{font-size:2rem;margin-bottom:16px;display:block;}
+.como-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.05em;color:var(--branco);margin-bottom:12px;}
+.como-desc{font-size:0.9rem;font-weight:300;color:var(--cinza);line-height:1.8;}
+
+/* IMPACTO */
+.section-impacto{background:var(--preto);}
+.impacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.impacto-numbers{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.impacto-box{padding:32px;border:1px solid rgba(0,230,118,0.12);border-radius:4px;text-align:center;transition:all 0.3s;}
+.impacto-box:hover{border-color:var(--verde);background:var(--verde-dim);}
+.impacto-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--verde);display:block;line-height:1;}
+.impacto-label{font-size:0.8rem;color:var(--cinza);margin-top:8px;font-weight:300;}
+.impacto-text p{font-size:1rem;font-weight:300;color:var(--cinza);line-height:1.9;margin-bottom:20px;}
+
+/* MANIFESTO */
+.section-manifesto{background:var(--verde);text-align:center;padding:80px 60px;}
+.manifesto-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,4rem);color:var(--preto);line-height:1.1;max-width:900px;margin:0 auto 32px;letter-spacing:0.02em;}
+.manifesto-sub{font-size:1rem;color:rgba(5,10,5,0.7);max-width:500px;margin:0 auto;font-weight:300;}
+
+/* CONTATO */
+.section-contato{background:var(--preto-soft);}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;max-width:1000px;margin:0 auto;}
+.contato-info h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--branco);margin-bottom:16px;letter-spacing:0.05em;}
+.contato-info p{font-size:0.95rem;color:var(--cinza);line-height:1.9;margin-bottom:24px;font-weight:300;}
+.contato-detail{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.contato-label{font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--verde);}
+.contato-val{font-size:0.9rem;color:var(--cinza);}
+.form{display:flex;flex-direction:column;gap:16px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--cinza-mid);}
+.field input,.field textarea,.field select{background:rgba(0,230,118,0.04);border:1px solid rgba(0,230,118,0.15);padding:14px 16px;font-family:'DM Sans',sans-serif;font-size:0.95rem;color:var(--branco);outline:none;border-radius:2px;transition:border-color 0.3s;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--verde);}
+.field select option{background:var(--preto-mid);}
+.field textarea{min-height:100px;resize:none;}
+.field input::placeholder,.field textarea::placeholder{color:rgba(138,158,138,0.4);}
+
+/* FOOTER */
+footer{background:var(--preto);border-top:1px solid rgba(0,230,118,0.1);padding:40px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.15em;color:var(--verde);}
+.footer-logo span{color:var(--branco);}
+.footer-copy{font-size:0.8rem;color:var(--cinza);font-weight:300;}
+
+/* ANIMAÇÕES */
+@keyframes up{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}
+
+/* PULSE */
+.pulse{animation:pulse 3s ease infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,230,118,0.3);}50%{box-shadow:0 0 20px 8px rgba(0,230,118,0.1);}}
+
+@media(max-width:900px){nav{padding:16px 24px;}.nav-links{display:none;}section{padding:70px 24px;}.hero-content{grid-template-columns:1fr;gap:40px;}.hero-stats{flex-direction:row;flex-wrap:wrap;}.como-grid,.impacto-grid,.contato-grid{grid-template-columns:1fr;}.impacto-numbers{grid-template-columns:1fr 1fr;}footer{flex-direction:column;text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">EX<span>CRETA</span></div>
+  <ul class="nav-links">
+    <li><a href="#como">Como Funciona</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="#contato" class="nav-cta">Investir</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Startup — Energia Limpa</div>
+      <h1 class="hero-title">O Futuro<span>É Verde.</span></h1>
+      <p class="hero-sub">A Excreta transforma resíduos orgânicos em energia limpa e renovável — reduzindo emissões, gerando valor e construindo um planeta mais sustentável para as próximas gerações.</p>
+      <div class="hero-btns">
+        <a href="#contato" class="btn-green">Quero Investir</a>
+        <a href="#como" class="btn-ghost">Como Funciona</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item pulse">
+        <div class="stat-num">90%</div>
+        <div class="stat-label">Redução de resíduos no processo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0 CO₂</div>
+        <div class="stat-label">Emissão líquida de carbono</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Geração contínua de energia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-como" id="como">
+  <div class="container">
+    <div class="reveal"><div class="s-tag">Processo</div></div>
+    <h2 class="s-title reveal">Como <span>Funciona</span></h2>
+    <p class="s-desc reveal">Nossa tecnologia proprietária converte resíduos orgânicos em biogás e biocombustível de alta eficiência, gerando energia limpa em escala.</p>
+    <div class="como-grid">
+      <div class="como-card reveal">
+        <div class="como-num">01</div>
+        <span class="como-icon">🌿</span>
+        <div class="como-title">Coleta de Resíduos</div>
+        <p class="como-desc">Captamos resíduos orgânicos de indústrias, municípios e agronegócio — material que antes era descartado sem valor.</p>
+      </div>
+      <div class="como-card reveal d1">
+        <div class="como-num">02</div>
+        <span class="como-icon">⚗️</span>
+        <div class="como-title">Conversão Biotecnológica</div>
+        <p class="como-desc">Nossa tecnologia de biodigestão anaeróbica transforma resíduos em biogás puro com eficiência superior a qualquer processo convencional.</p>
+      </div>
+      <div class="como-card reveal d2">
+        <div class="como-num">03</div>
+        <span class="como-icon">⚡</span>
+        <div class="como-title">Geração de Energia</div>
+        <p class="como-desc">O biogás alimenta geradores de alta eficiência, produzindo energia elétrica limpa injetada na rede ou fornecida diretamente ao cliente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-impacto" id="impacto">
+  <div class="container">
+    <div class="impacto-grid">
+      <div class="reveal">
+        <div class="s-tag">Impacto Real</div>
+        <h2 class="s-title">Números que <span>Importam</span></h2>
+        <div class="impacto-text">
+          <p>A Excreta não é apenas uma empresa de energia — é uma plataforma de impacto ambiental mensurável. Cada tonelada de resíduo processado representa menos emissão, menos lixo e mais energia limpa no planeta.</p>
+          <p>Nossa tecnologia está preparada para escala global, com modelo de negócio comprovado e equipe multidisciplinar de especialistas em biotecnologia, engenharia e sustentabilidade.</p>
+          <a href="#contato" class="btn-green" style="display:inline-block;margin-top:8px;">Conheça Nossa Proposta</a>
+        </div>
+      </div>
+      <div class="impacto-numbers reveal d1">
+        <div class="impacto-box">
+          <span class="impacto-num">5T+</span>
+          <div class="impacto-label">Toneladas de resíduo processadas por dia</div>
+        </div>
+        <div class="impacto-box">
+          <span class="impacto-num">3MW</span>
+          <div class="impacto-label">Capacidade instalada de geração</div>
+        </div>
+        <div class="impacto-box">
+          <span class="impacto-num">-80%</span>
+          <div class="impacto-label">Redução de emissões vs. energia convencional</div>
+        </div>
+        <div class="impacto-box">
+          <span class="impacto-num">2026</span>
+          <div class="impacto-label">Ano de expansão para 5 estados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-manifesto">
+  <p class="manifesto-text reveal">"Resíduo não é lixo. É energia que ainda não encontrou seu destino."</p>
+  <p class="manifesto-sub reveal">— Excreta, plataforma brasileira de energia limpa a partir de resíduos orgânicos</p>
+</section>
+
+<section class="section-contato" id="contato">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:60px;">
+      <div class="s-tag reveal" style="justify-content:center;">Contato</div>
+      <h2 class="s-title reveal" style="text-align:center;">Vamos <span>Construir</span><br>Juntos</h2>
+      <p style="font-size:0.95rem;color:var(--cinza);max-width:500px;margin:0 auto;font-weight:300;line-height:1.9;" class="reveal">Investidores, parceiros industriais, municípios e agronegócio — fale com nossa equipe e descubra como a Excreta pode transformar seus resíduos em valor.</p>
+    </div>
+    <div class="contato-grid">
+      <div class="reveal">
+        <h3>Fale com a Excreta</h3>
+        <p>Nossa equipe responde em até 48 horas. Todas as informações compartilhadas são tratadas com total confidencialidade.</p>
+        <div class="contato-detail"><span class="contato-label">E-mail</span><span class="contato-val">contato@excreta.com.br</span></div>
+        <div class="contato-detail"><span class="contato-label">Foco</span><span class="contato-val">Brasil — expansão global 2026</span></div>
+        <div class="contato-detail"><span class="contato-label">Perfil</span><span class="contato-val">Investidores, indústria, municípios</span></div>
+      </div>
+      <form class="form reveal d1" onsubmit="send(event)">
+        <div class="field"><label>Nome</label><input type="text" placeholder="Seu nome" required></div>
+        <div class="field"><label>E-mail</label><input type="email" placeholder="seu@email.com" required></div>
+        <div class="field"><label>Perfil</label>
+          <select><option value="">Selecione...</option><option>Investidor</option><option>Indústria / Agronegócio</option><option>Município / Governo</option><option>Parceiro Tecnológico</option><option>Imprensa</option><option>Outro</option></select>
+        </div>
+        <div class="field"><label>Mensagem</label><textarea placeholder="Como podemos colaborar?"></textarea></div>
+        <button type="submit" class="btn-green" style="width:100%;text-align:center;font-family:'DM Sans',sans-serif;">Enviar Mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">EX<span>CRETA</span></div>
+  <div class="footer-copy">© 2026 Excreta — Plataforma Brasileira de Energia Limpa | contato@excreta.com.br</div>
+</footer>
+
+<script>
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(e=>{e.forEach((r,i)=>{if(r.isIntersecting){setTimeout(()=>r.target.classList.add('in'),i*60);}});},{threshold:0.08});
+els.forEach(e=>io.observe(e));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
+function send(e){e.preventDefault();const b=e.target.querySelector('button');b.textContent='✓ Mensagem enviada! Retornaremos em breve.';b.style.background='#00C853';setTimeout(()=>{b.textContent='Enviar Mensagem';b.style.background='';e.target.reset();},5000);}
+</script>
+</body>
+</html>
